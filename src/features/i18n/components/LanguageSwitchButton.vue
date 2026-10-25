@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { LANGUAGE_PATH } from '@/config/featureSettings';
 import UIIcon from '@/features/icons/components/UIIcon.vue';
 import { useSettings } from '@/features/settings/composables/useSettings';
@@ -26,25 +26,36 @@ const { t, locale } = useI18n();
 const { setSetting, getSetting } = useSettings();
 
 const isOpen = ref(false);
-const languageDropdown = ref(null);
+const languageDropdown = ref<HTMLUListElement | null>(null);
 
-const selectLanguage = function selectLanguage(code) {
+const selectLanguage = function selectLanguage(code: string) {
     setSetting(LANGUAGE_PATH, code);
     close();
 };
 
-watch(() => getSetting(LANGUAGE_PATH), setLocale);
+watch(
+    () => getSetting(LANGUAGE_PATH),
+    (value) => {
+        if (typeof value === 'string') {
+            void setLocale(value);
+        }
+    },
+);
 
 const close = function close() {
     document.removeEventListener('click', closeWrapperOnClickOutside);
     isOpen.value = false;
 };
 
-const closeWrapperOnClickOutside = function closeWrapperOnClickOutside(e) {
-    if (languageDropdown.value) {
-        if (!languageDropdown.value.contains(e.target)) {
-            close();
-        }
+const closeWrapperOnClickOutside = function closeWrapperOnClickOutside(
+    e: PointerEvent,
+) {
+    if (
+        languageDropdown.value &&
+        e.target instanceof Node &&
+        !languageDropdown.value.contains(e.target)
+    ) {
+        close();
     }
 };
 

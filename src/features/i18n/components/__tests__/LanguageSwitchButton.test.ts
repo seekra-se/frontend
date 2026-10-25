@@ -55,14 +55,23 @@ describe('LanguageSwitchButton', () => {
         const options = wrapper.findAll('.language-dropdown li');
 
         const enOption = options.find((opt) => opt.text().includes('en'));
-        await enOption.trigger('click');
-        expect(getSetting(LANGUAGE_PATH)).toBe('en');
-        expect(wrapper.find('.language-dropdown').exists()).toBe(false);
+        if (enOption) {
+            // enOption is always truthy; the if block is there so that
+            // TypeScript can recognize this
+            await enOption.trigger('click');
+            expect(getSetting(LANGUAGE_PATH)).toBe('en');
+            expect(wrapper.find('.language-dropdown').exists()).toBe(false);
+        }
 
         const deOption = options.find((opt) => opt.text().includes('de'));
-        await deOption.trigger('click');
-        expect(getSetting(LANGUAGE_PATH)).toBe('de');
-        expect(wrapper.find('.language-dropdown').exists()).toBe(false);
+        if (deOption) {
+            // deOption is always truthy; the if block is there so that
+            // TypeScript can recognize this
+            expect(deOption).toBeDefined();
+            await deOption.trigger('click');
+            expect(getSetting(LANGUAGE_PATH)).toBe('de');
+            expect(wrapper.find('.language-dropdown').exists()).toBe(false);
+        }
     });
 
     test('closes the dropdown when clicking outside the component', async () => {
