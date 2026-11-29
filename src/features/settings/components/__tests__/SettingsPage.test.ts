@@ -20,8 +20,7 @@ import SettingsInput from '../SettingsInput.vue';
 import SettingsPage from '../SettingsPage.vue';
 import SettingsPageLink from '../SettingsPageLink.vue';
 import SettingsSwitch from '../SettingsSwitch.vue';
-import { mountComponent } from '@/test-utils/mountComponent.js';
-import type { TestingOptions } from '@pinia/testing';
+import { mountComponent, type PiniaOptions } from '@/test-utils/mountComponent';
 import { describe, expect, test } from 'vitest';
 
 const getWrapper = function getWrapper({
@@ -31,7 +30,7 @@ const getWrapper = function getWrapper({
 }: Partial<{
     content: Setting[];
     translations: Record<string, string>;
-    piniaOptions: TestingOptions;
+    piniaOptions: PiniaOptions;
 }> = {}) {
     return mountComponent(
         SettingsPage,

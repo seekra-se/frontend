@@ -17,8 +17,7 @@ limitations under the License.
 import { useSettingsStore } from '../../stores/settingsStore';
 import type { SelectionOption } from '../../types';
 import SettingsSelection from '../SettingsSelection.vue';
-import { mountComponent } from '@/test-utils/mountComponent.js';
-import type { TestingOptions } from '@pinia/testing';
+import { mountComponent, type PiniaOptions } from '@/test-utils/mountComponent';
 import type { DOMWrapper } from '@vue/test-utils';
 import { expect, describe, test } from 'vitest';
 import { nextTick } from 'vue';
@@ -36,10 +35,7 @@ const getWrapper = function getWrapper({
     allowMultiple: boolean;
     defaultValue: string | string[];
     translations: Record<string, string>;
-    piniaOptions: {
-        setupStores?: () => void;
-        testingPiniaOptions?: TestingOptions;
-    };
+    piniaOptions: PiniaOptions;
 }> = {}) {
     return mountComponent(
         SettingsSelection,

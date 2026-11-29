@@ -16,7 +16,7 @@ limitations under the License.
 
 import type { TopLevelSection, TopLevelSections } from '../../types';
 import SettingsView from '../SettingsView.vue';
-import { mountComponent } from '@/test-utils/mountComponent.js';
+import { mountComponent } from '@/test-utils/mountComponent';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { nextTick } from 'vue';
 import type * as OriginalVueRouter from 'vue-router';

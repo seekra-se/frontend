@@ -17,7 +17,7 @@ limitations under the License.
 import LanguageSwitchButton from '../LanguageSwitchButton.vue';
 import { LANGUAGE_PATH } from '@/config/featureSettings';
 import { useSettings } from '@/features/settings/composables/useSettings';
-import { mountComponent } from '@/test-utils/mountComponent.js';
+import { mountComponent } from '@/test-utils/mountComponent';
 import { describe, expect, test } from 'vitest';
 
 const getWrapper = function getWrapper() {

@@ -14,18 +14,30 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import { createTestingPinia } from '@pinia/testing';
+import { createTestingPinia, type TestingOptions } from '@pinia/testing';
 import { mount } from '@vue/test-utils';
 import { vi } from 'vitest';
+import type { Component } from 'vue';
 import { createI18n } from 'vue-i18n';
-import { createMemoryHistory, createRouter } from 'vue-router';
+import {
+    createMemoryHistory,
+    createRouter,
+    type RouteRecordRaw,
+} from 'vue-router';
+
+export type SetupStores = () => void;
+
+export interface PiniaOptions {
+    setupStores?: SetupStores;
+    testingPiniaOptions?: TestingOptions;
+}
 
 export const mountComponent = function mountComponent(
-    component,
+    component: Component,
     options = {},
     i18nMessages = {},
-    routes = [],
-    piniaOptions = {},
+    routes: RouteRecordRaw[] = [],
+    piniaOptions: PiniaOptions = {},
 ) {
     const { setupStores, ...testingPiniaOptions } = piniaOptions;
 

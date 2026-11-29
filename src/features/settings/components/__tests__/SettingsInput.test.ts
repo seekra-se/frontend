@@ -16,8 +16,7 @@ limitations under the License.
 
 import { useSettingsStore } from '../../stores/settingsStore';
 import SettingsInput from '../SettingsInput.vue';
-import { mountComponent } from '@/test-utils/mountComponent';
-import type { TestingOptions } from '@pinia/testing';
+import { mountComponent, type PiniaOptions } from '@/test-utils/mountComponent';
 import { describe, expect, test } from 'vitest';
 import { nextTick } from 'vue';
 
@@ -30,10 +29,7 @@ const getWrapper = function getWrapper({
     type: string;
     i18n: string;
     defaultValue: string;
-    piniaOptions: {
-        setupStores?: () => void;
-        testingPiniaOptions?: TestingOptions;
-    };
+    piniaOptions: PiniaOptions;
 }> = {}) {
     return mountComponent(
         SettingsInput,
