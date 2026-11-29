@@ -14,36 +14,43 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import UIIcon from '@/features/icons/components/UIIcon.vue';
 import { useSettings } from '@/features/settings/composables/useSettings';
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
+import type { ColorScheme } from '../types';
 
 const { t } = useI18n();
 const { getSetting, setSetting } = useSettings();
 
-const colorScheme = computed(() => getSetting(['appearance', 'colorScheme']));
+type ColorSchemeIcon = 'crescent-moon' | 'sun' | 'circle-black-white';
 
-const colorSchemeNextMapper = {
+const colorScheme = computed(
+    () => getSetting(['appearance', 'colorScheme']) as ColorScheme,
+);
+
+const colorSchemeNextMapper: Record<ColorScheme, ColorScheme> = {
     light: 'dark',
     dark: 'auto',
     auto: 'light',
 };
 
-const colorSchemeIconMapper = {
+const colorSchemeIconMapper: Record<ColorScheme, ColorSchemeIcon> = {
     dark: 'crescent-moon',
     light: 'sun',
     auto: 'circle-black-white',
 };
 
-const getTooltipTranslation = function getTooltipTranslation(colorScheme) {
+const getTooltipTranslation = function getTooltipTranslation(
+    colorScheme: ColorScheme,
+) {
     return t(
         `preferences.colorScheme.switch.${colorSchemeNextMapper[colorScheme]}`,
     );
 };
 
-const setColorScheme = function setColorScheme(newColorScheme) {
+const setColorScheme = function setColorScheme(newColorScheme: ColorScheme) {
     setSetting(['appearance', 'colorScheme'], newColorScheme);
 };
 </script>
