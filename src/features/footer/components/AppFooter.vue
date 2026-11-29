@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import LanguageSwitchButton from '@/features/i18n/components/LanguageSwitchButton.vue';
 import { useI18n } from 'vue-i18n';
 
