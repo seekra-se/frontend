@@ -14,7 +14,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import settings from '../config.js';
+import settings from '../config';
+import type { BaseValue, Setting } from '../types';
 import { useSettingsStore } from '../stores/settingsStore';
 import { getSettingRecursively } from '../utils/getSetting';
 
@@ -24,15 +25,17 @@ import { getSettingRecursively } from '../utils/getSetting';
 export const useSettings = function useSettings() {
     /**
      * Returns the value of a specific setting.
-     * @param {string[]} key - The settings key.
+     * @param key - The settings key.
      * @return The value of the setting.
      */
-    const getSetting = function getSetting(key) {
+    const getSetting = function getSetting(
+        key: string[],
+    ): BaseValue | undefined {
         const settingsStore = useSettingsStore();
 
         return (
             settingsStore.get(key.join('.')) ??
-            getSettingRecursively(key, settings.contents ?? [])?.default
+            getSettingRecursively(key, settings.contents as Setting[])?.default
         );
     };
 
@@ -41,7 +44,10 @@ export const useSettings = function useSettings() {
      * @param {string[]} key - The setting key.
      * @param value - The new value for the setting.
      */
-    const setSetting = function setSetting(key, value) {
+    const setSetting = function setSetting(
+        key: string[],
+        value: BaseValue,
+    ): void {
         const settingsStore = useSettingsStore();
         settingsStore.set(key.join('.'), value);
     };

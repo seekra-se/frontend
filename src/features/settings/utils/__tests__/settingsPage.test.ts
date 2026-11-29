@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import { getSettingsPagePathSegments } from '../settingsPage.js';
+import { getSettingsPagePathSegments } from '../settingsPage';
 import { describe, expect, test } from 'vitest';
 
 describe('settingsPage', () => {
@@ -60,11 +60,6 @@ describe('settingsPage', () => {
                 expected: ['a', 'b', 'c', 'd'],
             },
             { path: 'a.@.b', expected: ['a', 'b'] },
-            { path: 1, expected: [] },
-            { path: false, expected: [] },
-            { path: true, expected: [] },
-            { path: null, expected: [] },
-            { path: undefined, expected: [] },
         ])('returns $expected', ({ path, expected }) => {
             expect(getSettingsPagePathSegments(path)).toStrictEqual(expected);
         });

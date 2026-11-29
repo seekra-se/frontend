@@ -15,7 +15,7 @@ limitations under the License.
 */
 
 import ColorSchemeButton from '../ColorSchemeButton.vue';
-import { useSettings } from '@/features/settings/composables/useSettings.js';
+import { useSettings } from '@/features/settings/composables/useSettings';
 import { mountComponent } from '@/test-utils/mountComponent';
 import { describe, expect, test } from 'vitest';
 

@@ -20,20 +20,26 @@ import { describe, expect, test, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 
 const goToSettingsPage = vi.fn();
-vi.mock('../../composables/useSettingsPage.js', () => ({
+vi.mock('../../composables/useSettingsPage', () => ({
     useSettingsPage: () => ({
         goToSettingsPage,
     }),
 }));
 
-const getWrapper = function getWrapper({ target, displayName }) {
+const getWrapper = function getWrapper({
+    target,
+    displayName,
+}: {
+    target: string;
+    displayName: string;
+}) {
     return mount(SettingsPageLink, {
         attrs: {
             target,
             displayName,
         },
         global: {
-            plugins: [createI18n()],
+            plugins: [createI18n({})],
         },
     });
 };
@@ -41,13 +47,13 @@ const getWrapper = function getWrapper({ target, displayName }) {
 describe('SettingsPageLink', () => {
     test('shows correct display name', () => {
         const displayName = 'A settings page link';
-        const wrapper = getWrapper({ displayName });
+        const wrapper = getWrapper({ target: 'target', displayName });
         expect(wrapper.text()).toBe(displayName);
     });
 
     test('follows link', async () => {
         const target = 'section1.subsection2';
-        const wrapper = getWrapper({ target });
+        const wrapper = getWrapper({ target, displayName: '42' });
 
         const button = wrapper.find('button');
         await button.trigger('click');

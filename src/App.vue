@@ -18,7 +18,7 @@ limitations under the License.
 import { LANGUAGE_PATH } from './config/featureSettings';
 import AppFooter from './features/footer/components/AppFooter.vue';
 import AppNavbar from './features/nav/components/AppNavbar.vue';
-import { useSettings } from './features/settings/composables/useSettings.js';
+import { useSettings } from './features/settings/composables/useSettings';
 import { setLocale } from './i18n';
 import { updatePageTitle } from './router';
 import { computed, onMounted, watch, watchEffect } from 'vue';

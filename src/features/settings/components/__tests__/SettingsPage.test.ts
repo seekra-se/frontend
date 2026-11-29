@@ -14,19 +14,25 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+import type { Setting } from '../../types';
 import SettingsSelection from '../SettingsSelection.vue';
 import SettingsInput from '../SettingsInput.vue';
 import SettingsPage from '../SettingsPage.vue';
 import SettingsPageLink from '../SettingsPageLink.vue';
 import SettingsSwitch from '../SettingsSwitch.vue';
 import { mountComponent } from '@/test-utils/mountComponent.js';
+import type { TestingOptions } from '@pinia/testing';
 import { describe, expect, test } from 'vitest';
 
 const getWrapper = function getWrapper({
     content = [],
     translations = {},
     piniaOptions = {},
-}) {
+}: Partial<{
+    content: Setting[];
+    translations: Record<string, string>;
+    piniaOptions: TestingOptions;
+}> = {}) {
     return mountComponent(
         SettingsPage,
         {
@@ -92,7 +98,7 @@ const exampleSettings = [
             },
         ],
     },
-];
+] satisfies Setting[];
 
 describe('SettingsPage', () => {
     test('shows correct heading', () => {
@@ -123,14 +129,18 @@ describe('SettingsPage', () => {
             const settingsPageLink =
                 settingWrapper.findComponent(SettingsPageLink);
 
-            let setting;
             if (expectedSetting.type === 'bool') {
                 expect(switchSetting.exists()).toBe(true);
                 expect(inputSetting.exists()).toBe(false);
                 expect(selectionSetting.exists()).toBe(false);
                 expect(settingsPageLink.exists()).toBe(false);
 
-                setting = switchSetting;
+                expect(switchSetting.props('setting')).toMatchObject(
+                    expectedSetting,
+                );
+                expect(switchSetting.props('path')).toBe(
+                    `section.${expectedSetting.name}`,
+                );
             } else if (
                 expectedSetting.type === 'string' ||
                 expectedSetting.type === 'number'
@@ -140,35 +150,34 @@ describe('SettingsPage', () => {
                 expect(selectionSetting.exists()).toBe(false);
                 expect(settingsPageLink.exists()).toBe(false);
 
-                setting = inputSetting;
+                expect(inputSetting.props('setting')).toMatchObject(
+                    expectedSetting,
+                );
+                expect(inputSetting.props('path')).toBe(
+                    `section.${expectedSetting.name}`,
+                );
             } else if (expectedSetting.type === 'selection') {
                 expect(switchSetting.exists()).toBe(false);
                 expect(inputSetting.exists()).toBe(false);
                 expect(selectionSetting.exists()).toBe(true);
                 expect(settingsPageLink.exists()).toBe(false);
 
-                setting = selectionSetting;
+                expect(selectionSetting.props('setting')).toMatchObject(
+                    expectedSetting,
+                );
+                expect(selectionSetting.props('path')).toBe(
+                    `section.${expectedSetting.name}`,
+                );
             } else {
                 expect(switchSetting.exists()).toBe(false);
                 expect(inputSetting.exists()).toBe(false);
                 expect(selectionSetting.exists()).toBe(false);
                 expect(settingsPageLink.exists()).toBe(true);
 
-                setting = settingsPageLink;
-            }
-            if (
-                expectedSetting.type === 'bool' ||
-                expectedSetting.type === 'string' ||
-                expectedSetting.type === 'number' ||
-                expectedSetting.type === 'selection'
-            ) {
-                expect(setting.props('setting')).toMatchObject(expectedSetting);
-                expect(setting.props('path')).toBe(
-                    `section.${expectedSetting.name}`,
+                expect(settingsPageLink.props('displayName')).toBe(
+                    expectedSetting.i18n,
                 );
-            } else {
-                expect(setting.props('displayName')).toBe(expectedSetting.i18n);
-                expect(setting.props('target')).toBe(
+                expect(settingsPageLink.props('target')).toBe(
                     `section.${expectedSetting.name}`,
                 );
             }

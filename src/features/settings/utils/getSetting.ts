@@ -14,20 +14,27 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-export const getSetting = function getSetting(name, settings) {
-    return settings.filter((setting) => setting.name === name)[0];
+import type { Section, Setting } from '../types';
+
+export const getSetting = function getSetting(
+    name: string,
+    settings: Setting[],
+): Setting | null {
+    return settings.filter((setting) => setting.name === name)[0] ?? null;
 };
 
 export const getSettingRecursively = function getSettingRecursively(
-    sectionPath,
-    settings,
-) {
-    const oneSettingsLevel = function oneSettingsLevel(cursor, acc) {
+    sectionPath: string[],
+    settings: Setting[],
+): Setting | null {
+    const oneSettingsLevel = function oneSettingsLevel(
+        cursor: string[],
+        acc: Section,
+    ): Setting | null {
         const setting = getSetting(cursor[0], acc.content);
-        if (!setting) return;
+        if (!setting) return null;
 
-        if (setting.type === undefined) setting.type = 'section';
-        if (setting.type === 'section') {
+        if (!('type' in setting) || setting.type === 'section') {
             const newCursor = cursor.slice(1, cursor.length);
 
             if (newCursor.length !== 0) {
@@ -41,8 +48,13 @@ export const getSettingRecursively = function getSettingRecursively(
         } else if (cursor.length <= 1) {
             return setting;
         } else {
-            return;
+            return null;
         }
     };
-    return oneSettingsLevel(sectionPath, { content: settings });
+    return oneSettingsLevel(sectionPath, {
+        type: 'section',
+        content: settings,
+        name: '',
+        i18n: '',
+    });
 };

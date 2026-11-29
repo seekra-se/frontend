@@ -14,13 +14,14 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import { getSetting, getSettingRecursively } from '../getSetting.js';
+import type { Setting } from '../../types';
+import { getSetting, getSettingRecursively } from '../getSetting';
 import { describe, test, expect } from 'vitest';
 
 describe('getSetting', () => {
     test.for([
-        { settings: [], name: '', expected: undefined },
-        { settings: [], name: 'a', expected: undefined },
+        { settings: [], name: '', expected: null },
+        { settings: [], name: 'a', expected: null },
         {
             settings: [
                 {
@@ -36,11 +37,15 @@ describe('getSetting', () => {
                 i18n: 'a',
             },
         },
-    ])('returns $expected', ({ settings, name, expected }) => {
+    ] satisfies {
+        settings: Setting[];
+        name: string;
+        expected: Setting | null;
+    }[])('returns $expected', ({ settings, name, expected }) => {
         expect(getSetting(name, settings)).toStrictEqual(expected);
     });
 
-    const veryNestedSettingsList = [
+    const veryNestedSettingsList: Setting[] = [
         {
             type: 'bool',
             name: '1a',
@@ -121,7 +126,7 @@ describe('getSetting', () => {
     ];
 
     test.for([
-        { settings: [], path: ['a'], expected: undefined },
+        { settings: [], path: ['a'], expected: null },
         {
             settings: [
                 {
@@ -402,7 +407,7 @@ describe('getSetting', () => {
                 },
             ],
             path: ['1b', '2b', '3b'],
-            expected: undefined,
+            expected: null,
         },
         {
             settings: [
@@ -437,7 +442,7 @@ describe('getSetting', () => {
                 },
             ],
             path: ['1b', '2a', '3a'],
-            expected: undefined,
+            expected: null,
         },
         {
             settings: [
@@ -472,7 +477,7 @@ describe('getSetting', () => {
                 },
             ],
             path: ['1b', '2c', '3a'],
-            expected: undefined,
+            expected: null,
         },
         {
             settings: [
@@ -507,7 +512,7 @@ describe('getSetting', () => {
                 },
             ],
             path: ['1a', '2b', '3a'],
-            expected: undefined,
+            expected: null,
         },
         {
             settings: [
@@ -542,7 +547,7 @@ describe('getSetting', () => {
                 },
             ],
             path: ['1c', '2b', '3a'],
-            expected: undefined,
+            expected: null,
         },
         {
             settings: veryNestedSettingsList,
@@ -584,9 +589,13 @@ describe('getSetting', () => {
         {
             settings: veryNestedSettingsList,
             path: ['1b', '2b', '3b', '4ba', '5b', '6b', '7a'],
-            expected: undefined,
+            expected: null,
         },
-    ])('returns $expected', ({ settings, path, expected }) => {
+    ] satisfies {
+        settings: Setting[];
+        path: string[];
+        expected: Setting | null;
+    }[])('returns $expected', ({ settings, path, expected }) => {
         expect(getSettingRecursively(path, settings)).toStrictEqual(expected);
     });
 });

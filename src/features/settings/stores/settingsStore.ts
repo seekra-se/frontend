@@ -14,27 +14,30 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
+import type { BaseValue } from '../types';
 import { defineStore } from 'pinia';
 import { reactive } from 'vue';
 
 export const useSettingsStore = defineStore(
     'settings',
     () => {
-        const settings = reactive({});
+        // Settings are addressed by dynamically constructed paths (for example
+        // `appearance.theme`), so the object needs an index signature.
+        const settings = reactive<Record<string, BaseValue>>({});
 
-        const set = function set(key, value) {
+        const set = function set(key: string, value: BaseValue): void {
             settings[key] = value;
         };
 
-        const get = function get(key) {
+        const get = function get(key: string): BaseValue | undefined {
             return settings[key];
         };
 
-        const remove = function remove(key) {
+        const remove = function remove(key: string): void {
             delete settings[key];
         };
 
-        const clear = function clear() {
+        const clear = function clear(): void {
             Object.keys(settings).forEach((key) => delete settings[key]);
         };
 

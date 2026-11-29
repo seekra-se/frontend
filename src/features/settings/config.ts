@@ -15,6 +15,8 @@ limitations under the License.
 */
 
 import { getNavigatorLanguage } from '../i18n/utils/navigatorLanguage';
+import type { SettingsConfig } from './types';
+import { mapNonEmpty } from '@/utils/nonEmptyArray';
 import { fallbackLocale, SUPPORTED_LANGUAGES } from '@/i18n';
 
 let defaultLanguage;
@@ -27,7 +29,7 @@ let defaultLanguage;
     }
 }
 
-export default {
+const settings: SettingsConfig = {
     contents: [
         {
             name: 'general',
@@ -38,7 +40,7 @@ export default {
                     type: 'selection',
                     i18n: 'settings.settings.general.settings.language.title',
                     default: defaultLanguage,
-                    options: SUPPORTED_LANGUAGES.map((language) => ({
+                    options: mapNonEmpty(SUPPORTED_LANGUAGES, (language) => ({
                         name: language,
                         i18n: `preferences.locale.languages.${language}`,
                     })),
@@ -73,3 +75,5 @@ export default {
         },
     ],
 };
+
+export default settings;

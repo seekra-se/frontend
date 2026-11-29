@@ -15,11 +15,19 @@ limitations under the License.
 */
 
 import { createI18n } from 'vue-i18n';
+import type { NonEmptyArray } from './utils/nonEmptyArray';
 
 export const fallbackLocale = 'en';
 
 export const LANGUAGES_RTL = ['ar'];
-export const SUPPORTED_LANGUAGES = ['en', 'de', 'fr', 'es', 'pt', 'it'];
+export const SUPPORTED_LANGUAGES: NonEmptyArray<string> = [
+    'en',
+    'de',
+    'fr',
+    'es',
+    'pt',
+    'it',
+];
 
 export const i18n = createI18n({
     legacy: false,

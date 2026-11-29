@@ -14,7 +14,8 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
+import type { Section } from '../types';
 import SettingsSelection from './SettingsSelection.vue';
 import SettingsInput from './SettingsInput.vue';
 import SettingsPageLink from './SettingsPageLink.vue';
@@ -23,14 +24,12 @@ import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-const props = defineProps({
-    setting: {
-        required: true,
-    },
-    path: {
-        required: true,
-    },
-});
+interface Props {
+    setting: Section;
+    path: string[];
+}
+
+const props = defineProps<Props>();
 </script>
 
 <template>
@@ -40,7 +39,7 @@ const props = defineProps({
         </h2>
         <div
             v-for="setting in props.setting.content"
-            :key="setting"
+            :key="setting.name"
             class="setting"
         >
             <SettingsSwitch

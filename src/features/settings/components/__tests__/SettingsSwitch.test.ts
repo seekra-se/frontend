@@ -14,9 +14,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import { useSettingsStore } from '../../stores/settingsStore.js';
+import { useSettingsStore } from '../../stores/settingsStore';
 import SettingsSwitch from '../SettingsSwitch.vue';
 import { mountComponent } from '@/test-utils/mountComponent.js';
+import type { TestingOptions } from '@pinia/testing';
 import { describe, expect, test } from 'vitest';
 import { nextTick } from 'vue';
 
@@ -25,7 +26,15 @@ const getWrapper = function getWrapper({
     defaultValue = undefined,
     translations = {},
     piniaOptions = {},
-} = {}) {
+}: Partial<{
+    i18n: string;
+    defaultValue: boolean;
+    translations: Record<string, string>;
+    piniaOptions: {
+        setupStores?: () => void;
+        testingPiniaOptions?: TestingOptions;
+    };
+}> = {}) {
     return mountComponent(
         SettingsSwitch,
         {

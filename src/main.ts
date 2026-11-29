@@ -27,7 +27,7 @@ import rawFonts from './styles/fonts';
 import './styles/variables/colors.css';
 import './styles/variables/dimensions.css';
 
-import settings from './features/settings/config.js';
+import settings from './features/settings/config';
 
 import { getAssetsUrl } from './config/env';
 import { validateSettingsConfig } from './features/settings/utils/settingsValidator';

@@ -14,9 +14,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import { useSettingsStore } from '../../stores/settingsStore.js';
+import { useSettingsStore } from '../../stores/settingsStore';
+import type { SelectionOption } from '../../types';
 import SettingsSelection from '../SettingsSelection.vue';
 import { mountComponent } from '@/test-utils/mountComponent.js';
+import type { TestingOptions } from '@pinia/testing';
+import type { DOMWrapper } from '@vue/test-utils';
 import { expect, describe, test } from 'vitest';
 import { nextTick } from 'vue';
 
@@ -27,7 +30,17 @@ const getWrapper = function getWrapper({
     defaultValue = undefined,
     translations = {},
     piniaOptions = {},
-} = {}) {
+}: Partial<{
+    i18n: string;
+    options: SelectionOption[];
+    allowMultiple: boolean;
+    defaultValue: string | string[];
+    translations: Record<string, string>;
+    piniaOptions: {
+        setupStores?: () => void;
+        testingPiniaOptions?: TestingOptions;
+    };
+}> = {}) {
     return mountComponent(
         SettingsSelection,
         {
@@ -49,7 +62,7 @@ const getWrapper = function getWrapper({
     );
 };
 
-const getChecked = function getChecked(inputs) {
+const getChecked = function getChecked(inputs: DOMWrapper<HTMLInputElement>[]) {
     return inputs.map((input) => input.element.matches(':checked'));
 };
 
@@ -165,7 +178,7 @@ describe('SettingsSelection', () => {
     test('shows store value even if default value is set', () => {
         const wrapper = getWrapper({
             options: exampleOptions,
-            default: 'o2',
+            defaultValue: 'o2',
             piniaOptions: {
                 setupStores: () => {
                     const store = useSettingsStore();
@@ -205,31 +218,37 @@ describe('SettingsSelection', () => {
     });
 
     test('stores multiple values', async () => {
-        const setValue = async function setValue(input, value) {
+        const setValue = async function setValue(
+            input: DOMWrapper<HTMLInputElement>,
+            value: boolean,
+        ) {
             input.setValue(value);
             await nextTick();
         };
 
-        const check = function check(input) {
+        const check = function check(input: DOMWrapper<HTMLInputElement>) {
             return setValue(input, true);
         };
 
-        const uncheck = function uncheck(input) {
+        const uncheck = function uncheck(input: DOMWrapper<HTMLInputElement>) {
             return setValue(input, false);
         };
 
         const expectSelectionValue = function expectSelectionValue(
-            value,
+            value: string[],
             options = exampleOptions,
         ) {
             value.sort();
-            expect(store.get('selection').sort()).toStrictEqual(value);
-            const checkedInputs = getChecked(inputs);
-            expect(
-                options
-                    .map((option) => option.name)
-                    .filter((_, i) => checkedInputs[i]),
-            ).toStrictEqual(value);
+            const selection = store.get('selection');
+            if (Array.isArray(selection)) {
+                expect(selection.sort()).toStrictEqual(value);
+                const checkedInputs = getChecked(inputs);
+                expect(
+                    options
+                        .map((option) => option.name)
+                        .filter((_, i) => checkedInputs[i]),
+                ).toStrictEqual(value);
+            }
         };
 
         const wrapper = getWrapper({

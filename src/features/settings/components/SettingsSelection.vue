@@ -14,21 +14,24 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { useSettingsStore } from '../stores/settingsStore';
+import type { SelectionSetting } from '../types';
 import UIIcon from '@/features/icons/components/UIIcon.vue';
 import { computed, useId } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-const normalizeSelectedValue = function normalizeSelectedValue(value) {
+const normalizeSelectedValue = function normalizeSelectedValue(value: unknown) {
     if (props.setting.allowMultiple) {
         if (Array.isArray(value)) {
-            return value;
+            return value.filter(
+                (item): item is string => typeof item === 'string',
+            );
         }
 
-        if (value === undefined || value === null) {
+        if (typeof value !== 'string') {
             return [];
         }
 
@@ -36,20 +39,18 @@ const normalizeSelectedValue = function normalizeSelectedValue(value) {
     }
 
     if (Array.isArray(value)) {
-        return value[0] ?? null;
+        return typeof value[0] === 'string' ? value[0] : null;
     }
 
-    return value ?? null;
+    return typeof value === 'string' ? value : null;
 };
 
-const props = defineProps({
-    setting: {
-        required: true,
-    },
-    path: {
-        required: true,
-    },
-});
+interface Props {
+    setting: SelectionSetting;
+    path: string;
+}
+
+const props = defineProps<Props>();
 
 const store = useSettingsStore();
 
@@ -59,7 +60,11 @@ const optionType = computed(() =>
 const selected = computed({
     get: () =>
         normalizeSelectedValue(store.get(props.path) ?? props.setting.default),
-    set: (value) => store.set(props.path, value),
+    set: (value) => {
+        if (value !== null) {
+            store.set(props.path, value);
+        }
+    },
 });
 
 const labelId = useId();

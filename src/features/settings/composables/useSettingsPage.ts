@@ -14,18 +14,20 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-/**
- * Extracts the segments of a settings page path and normalizes each segment.
- * @param {string} path - The settings page path.
- * @returns {Array} The settings page path segments.
- */
-export const getSettingsPagePathSegments = function getSettingsPagePathSegments(
-    path,
-) {
-    if (typeof path !== 'string') return [];
-    return path
-        .replace(/^\.+|\.+$/g, '')
-        .split('.')
-        .map((segment) => segment.replace(/[^a-zA-Z0-9-]/g, ''))
-        .filter(Boolean);
+import { getSettingsPagePathSegments } from '../utils/settingsPage';
+import { useRouter } from 'vue-router';
+
+export const useSettingsPage = function useSettingsPage() {
+    const router = useRouter();
+
+    const goToSettingsPage = function goToSettingsPage(pagePath: string) {
+        return router.push({
+            name: 'settings',
+            params: {
+                rest: getSettingsPagePathSegments(pagePath),
+            },
+        });
+    };
+
+    return { goToSettingsPage };
 };

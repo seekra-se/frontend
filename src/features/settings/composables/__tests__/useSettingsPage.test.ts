@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 */
 
-import { useSettingsPage } from '../useSettingsPage.js';
+import { useSettingsPage } from '../useSettingsPage';
 import { describe, expect, test, vi } from 'vitest';
 
 const pushRoute = vi.fn();
