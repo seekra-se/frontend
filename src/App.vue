@@ -14,12 +14,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { LANGUAGE_PATH } from './config/featureSettings';
+import type { ColorScheme } from './features/colorScheme/types';
 import AppFooter from './features/footer/components/AppFooter.vue';
 import AppNavbar from './features/nav/components/AppNavbar.vue';
 import { useSettings } from './features/settings/composables/useSettings';
-import { setLocale } from './i18n';
+import { fallbackLocale, setLocale } from './i18n';
 import { updatePageTitle } from './router';
 import { computed, onMounted, watch, watchEffect } from 'vue';
 import { useRoute } from 'vue-router';
@@ -27,14 +28,22 @@ import { useRoute } from 'vue-router';
 const route = useRoute();
 
 const { getSetting } = useSettings();
-const colorScheme = computed(() => getSetting(['appearance', 'colorScheme']));
+const colorScheme = computed<ColorScheme>(() => {
+    const value = getSetting(['appearance', 'colorScheme']);
 
-const updateColorScheme = function updateColorScheme(newColorScheme) {
-    document.body.style.setProperty(colorScheme, {
+    return value === 'auto' || value === 'dark' || value === 'light'
+        ? value
+        : 'auto';
+});
+
+const updateColorScheme = function updateColorScheme(
+    newColorScheme: ColorScheme,
+): void {
+    document.body.style.colorScheme = {
         auto: 'normal',
         dark: 'dark',
         light: 'light',
-    });
+    }[newColorScheme];
     if (newColorScheme === 'dark') {
         document.body.classList.add('dark');
     } else {
@@ -54,7 +63,9 @@ updateColorScheme(colorScheme.value);
 watchEffect(() => updatePageTitle(route));
 
 onMounted(() => {
-    setLocale(getSetting(LANGUAGE_PATH));
+    const language = getSetting(LANGUAGE_PATH);
+
+    setLocale(typeof language === 'string' ? language : fallbackLocale);
 });
 </script>
 
