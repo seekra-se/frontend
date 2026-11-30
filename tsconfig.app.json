@@ -11,7 +11,7 @@
         "verbatimModuleSyntax": true,
         "noImplicitAny": true,
 
-        "allowJs": true,
+        "allowJs": false,
         "checkJs": false,
 
         "resolveJsonModule": true,
@@ -28,5 +28,5 @@
         "jsx": "preserve",
         "esModuleInterop": true
     },
-    "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.vue"]
+    "include": ["src/**/*.ts", "src/**/*.vue"]
 }

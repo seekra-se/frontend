@@ -12,7 +12,7 @@
         "verbatimModuleSyntax": true,
         "noImplicitAny": true,
 
-        "allowJs": true,
+        "allowJs": false,
         "checkJs": false,
 
         "skipLibCheck": true,
@@ -20,12 +20,5 @@
 
         "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo"
     },
-    "include": [
-        "vite.config.js",
-        "vite.config.ts",
-        "vitest.config.js",
-        "vitest.config.ts",
-        "eslint.config.js",
-        "eslint.config.ts"
-    ]
+    "include": ["vite.config.ts", "vitest.config.ts", "eslint.config.ts"]
 }
