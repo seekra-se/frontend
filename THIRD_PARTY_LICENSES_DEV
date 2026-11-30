@@ -7573,12 +7573,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 -----------
 
-The following npm packages may be included in this product:
+The following npm package may be included in this product:
 
- - @eslint/js@10.0.1
  - eslint@10.16.0
 
-These packages each contain the following license:
+This package contains the following license:
 
 Copyright OpenJS Foundation and other contributors, <www.openjsf.org>
 
