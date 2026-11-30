@@ -14,17 +14,20 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import SidebarExpandButton from './SidebarExpandButton.vue';
 
-const props = defineProps({
-    expanded: {
-        default: false,
-        required: false,
-        type: Boolean,
-    },
-});
-const emit = defineEmits(['toggleExpanded']);
+interface Props {
+    expanded?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), { expanded: false });
+
+interface Emits {
+    (e: 'toggleExpanded'): void;
+}
+
+const emit = defineEmits<Emits>();
 
 const toggleSidebar = function toggleSidebar() {
     emit('toggleExpanded');

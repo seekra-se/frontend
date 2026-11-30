@@ -14,12 +14,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import UIIcon from '@/features/icons/components/UIIcon.vue';
 
-const emit = defineEmits(['click']);
+interface Emits {
+    (e: 'click', event: Event): void;
+}
 
-const click = function click(event) {
+const emit = defineEmits<Emits>();
+
+const click = function click(event: Event) {
     emit('click', event);
 };
 </script>

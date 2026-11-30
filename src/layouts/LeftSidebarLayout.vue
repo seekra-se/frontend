@@ -14,18 +14,16 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import AppSidebar from '@/features/sidebar/components/AppSidebar.vue';
 import SidebarExpandButton from '@/features/sidebar/components/SidebarExpandButton.vue';
 import { ref } from 'vue';
 
-const props = defineProps({
-    expanded: {
-        default: false,
-        required: false,
-        type: Boolean,
-    },
-});
+interface Props {
+    expanded?: boolean;
+}
+
+const props = withDefaults(defineProps<Props>(), { expanded: false });
 
 const expanded = ref(props.expanded);
 
