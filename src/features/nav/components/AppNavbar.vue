@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import NavbarSearchBarWrapper from './NavbarSearchBarWrapper.vue';
 import logo from '@/assets/images/logo.svg';
 import ColorSchemeButton from '@/features/colorScheme/components/ColorSchemeButton.vue';
