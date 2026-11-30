@@ -15,6 +15,7 @@ limitations under the License.
 */
 
 import { FetchError } from '../../errors.js';
+import type * as OriginalFetchLegalContent from '../../services/fetchLegalContent';
 import LegalNoticeView from '../LegalNoticeView.vue';
 import { mountComponent } from '@/test-utils/mountComponent';
 import { flushPromises } from '@vue/test-utils';
@@ -24,7 +25,7 @@ const getLegalNotice = vi.hoisted(() =>
     vi.fn().mockResolvedValue('legal notice'),
 );
 vi.mock('../../services/fetchLegalContent', async (importOriginal) => {
-    const actual = await importOriginal();
+    const actual = await importOriginal<typeof OriginalFetchLegalContent>();
     return {
         ...actual,
         getLegalNotice,

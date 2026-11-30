@@ -16,9 +16,17 @@ limitations under the License.
 
 import { FetchError } from '../../errors';
 import { getLegalNotice } from '../fetchLegalContent';
-import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import {
+    afterEach,
+    beforeEach,
+    describe,
+    expect,
+    test,
+    vi,
+    type Mock,
+} from 'vitest';
 
-let fetchSpy;
+let fetchSpy: Mock;
 
 beforeEach(() => {
     fetchSpy = vi.spyOn(globalThis, 'fetch');

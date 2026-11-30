@@ -15,7 +15,7 @@ limitations under the License.
 */
 
 export class FetchError extends Error {
-    constructor(message) {
+    constructor(message?: string) {
         super(message);
         this.name = 'FetchError';
     }

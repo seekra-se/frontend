@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { getLegalNotice } from '../services/fetchLegalContent';
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -22,8 +22,8 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 
 const loading = ref(true);
-const legalNoticeError = ref(null);
-const legalNoticeHtml = ref(null);
+const legalNoticeError = ref<string | null>(null);
+const legalNoticeHtml = ref<string | null>(null);
 onMounted(async () => {
     try {
         legalNoticeHtml.value = await getLegalNotice();

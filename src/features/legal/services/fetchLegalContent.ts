@@ -17,19 +17,22 @@ limitations under the License.
 import { FetchError } from '../errors';
 import { getAssetsUrl } from '@/config/env';
 
-const fetchHtml = async function fetchHtml(url, options) {
+const fetchHtml = async function fetchHtml(
+    url: string,
+    options: RequestInit = {},
+): Promise<string> {
     let response;
     try {
         response = await fetch(url, options);
     } catch (err) {
-        if (err instanceof TypeError) throw new FetchError(err);
+        if (err instanceof TypeError) throw new FetchError(err.message);
         else throw err;
     }
     if (response.ok) return await response.text();
     else throw new FetchError();
 };
 
-export const getLegalNotice = async function getLegalNotice() {
+export const getLegalNotice = async function getLegalNotice(): Promise<string> {
     const legalNoticeUrl = new URL('legal/legal_notice.html', getAssetsUrl())
         .href;
     const html = await fetchHtml(legalNoticeUrl);
