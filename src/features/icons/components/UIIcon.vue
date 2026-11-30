@@ -14,22 +14,18 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { ensureUnit } from '@/utils/cssDimensions';
 import { computed } from 'vue';
 
-const props = defineProps({
-    name: {
-        required: true,
-        type: String,
-    },
-    size: {
-        type: [Number, String],
-        default: 24,
-    },
-});
+interface Props {
+    name: string;
+    size?: number | string;
+}
 
-const icons = import.meta.glob('@/assets/icons/*.svg', {
+const props = withDefaults(defineProps<Props>(), { size: 24 });
+
+const icons = import.meta.glob<string>('@/assets/icons/*.svg', {
     eager: true,
     import: 'default',
 });
