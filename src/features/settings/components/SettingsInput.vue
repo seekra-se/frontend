@@ -14,22 +14,21 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { useSettingsStore } from '../stores/settingsStore';
+import type { InputSetting } from '../types';
 import UIIcon from '@/features/icons/components/UIIcon.vue';
 import { computed, ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-const props = defineProps({
-    setting: {
-        required: true,
-    },
-    path: {
-        required: true,
-    },
-});
+interface Props {
+    setting: InputSetting;
+    path: string;
+}
+
+const props = defineProps<Props>();
 
 const store = useSettingsStore();
 
@@ -64,7 +63,9 @@ watch(inputModel, () => {
 });
 
 const apply = function apply() {
-    store.set(props.path, inputModel.value);
+    const value = inputModel.value;
+
+    if (value !== undefined) store.set(props.path, value);
 };
 </script>
 

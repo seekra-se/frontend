@@ -14,10 +14,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import SettingsPage from '../components/SettingsPage.vue';
-import settingsConfiguration from '../config.js';
-import { getSettingRecursively } from '../utils/getSetting.js';
+import settingsConfiguration from '../config';
+import type { Section } from '../types';
+import { getSettingRecursively } from '../utils/getSetting';
 import LeftSidebarLayout from '@/layouts/LeftSidebarLayout.vue';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -27,7 +28,7 @@ const { t } = useI18n();
 const route = useRoute();
 const router = useRouter();
 
-const settings = settingsConfiguration.contents;
+const settings = settingsConfiguration.contents as Section[];
 
 const activePath = computed(() => {
     const segments = route.path.split('/').filter(Boolean);
@@ -35,19 +36,19 @@ const activePath = computed(() => {
     return segments.slice(1, segments.length);
 });
 
-const activeSection = ref(null);
-const updateSettings = async function updateSettings() {
+const activeSection = ref<Section | null>(null);
+const updateSettings = async function updateSettings(): Promise<void> {
     const setting = getSettingRecursively(activePath.value, settings);
-    activeSection.value = setting;
+    activeSection.value = setting as Section;
     if (!setting) {
         await router.push('/settings');
     }
 };
-watch(route, (newRoute) => updateSettings(newRoute));
+watch(route, () => updateSettings());
 onMounted(updateSettings);
 
 const toggleSidebarIfSmallScreen = function toggleSidebarIfSmallScreen(
-    toggleSidebarFunction,
+    toggleSidebarFunction: () => void,
 ) {
     if (matchMedia('(max-width: 48rem)').matches) toggleSidebarFunction();
 };
@@ -63,7 +64,7 @@ const toggleSidebarIfSmallScreen = function toggleSidebarIfSmallScreen(
         <LeftSidebarLayout class="layout">
             <template #sidebar="{ toggleSidebar }">
                 <ul class="sidebar-sections-list">
-                    <li v-for="section in settings" :key="section">
+                    <li v-for="section in settings" :key="section.name">
                         <RouterLink
                             :to="`/settings/${section.name}`"
                             class="button button-link link sidebar-section"

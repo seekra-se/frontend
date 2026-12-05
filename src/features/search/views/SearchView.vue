@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import logo from '@/assets/images/logo.svg';
 import SearchBar from '@/features/search/components/SearchBar.vue';
 import { ref } from 'vue';

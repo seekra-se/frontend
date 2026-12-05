@@ -14,7 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { useSettingsPage } from '../composables/useSettingsPage';
 import UIIcon from '@/features/icons/components/UIIcon.vue';
 import { useI18n } from 'vue-i18n';
@@ -22,16 +22,12 @@ import { useI18n } from 'vue-i18n';
 const { t } = useI18n();
 const { goToSettingsPage } = useSettingsPage();
 
-const props = defineProps({
-    target: {
-        required: true,
-        type: String,
-    },
-    displayName: {
-        required: true,
-        type: String,
-    },
-});
+interface Props {
+    target: string;
+    displayName: string;
+}
+
+const props = defineProps<Props>();
 
 const followLink = function followLink() {
     goToSettingsPage(props.target);

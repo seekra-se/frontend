@@ -14,33 +14,39 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
 import { useSettingsStore } from '../stores/settingsStore';
+import type { BooleanSetting } from '../types';
 import { ref, useId, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 
-const props = defineProps({
-    setting: {
-        required: true,
-    },
-    path: {
-        required: true,
-    },
-});
+interface Props {
+    setting: BooleanSetting;
+    path: string;
+}
+
+const props = defineProps<Props>();
 
 const labelId = useId();
 const switchId = useId();
 
 const store = useSettingsStore();
 
-const enabled = ref(null);
+const storedValue = store.get(props.path);
+const defaultValue = props.setting.default;
+const enabled = ref(
+    typeof storedValue === 'boolean'
+        ? storedValue
+        : typeof defaultValue === 'boolean'
+          ? defaultValue
+          : false,
+);
 watch(store, (newStore) => {
-    enabled.value = newStore.get(props.path);
+    const value = newStore.get(props.path);
+    if (typeof value === 'boolean') enabled.value = value;
 });
-// set value after registering watcher to avoid immediate value change
-enabled.value = store.get(props.path) ?? props.setting.default;
 
 const toggle = function toggle() {
     enabled.value = !enabled.value;
