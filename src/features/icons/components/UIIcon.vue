@@ -37,7 +37,7 @@ const size = computed(() => ensureUnit(props.size));
 
 <template>
     <div class="icon-container">
-        <img :src="icon" :style="{ height: `${size}`, width: `${size}` }" />
+        <img :src="icon" :style="{ height: size, width: size }" />
     </div>
 </template>
 
