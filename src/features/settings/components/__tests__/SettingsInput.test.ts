@@ -23,7 +23,7 @@ import { nextTick } from 'vue';
 const getWrapper = function getWrapper({
     type = 'string',
     i18n = 'input',
-    defaultValue = undefined,
+    defaultValue,
     piniaOptions = {},
 }: Partial<{
     type: string;

@@ -22,7 +22,7 @@ import { nextTick } from 'vue';
 
 const getWrapper = function getWrapper({
     i18n = 'switch1',
-    defaultValue = undefined,
+    defaultValue,
     translations = {},
     piniaOptions = {},
 }: Partial<{

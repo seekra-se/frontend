@@ -26,7 +26,7 @@ const getWrapper = function getWrapper({
     i18n = 'selection',
     options = [],
     allowMultiple = false,
-    defaultValue = undefined,
+    defaultValue,
     translations = {},
     piniaOptions = {},
 }: Partial<{
