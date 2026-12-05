@@ -90,8 +90,6 @@ export const validateFirstLevelSection = function validateFirstLevelSection(
 
 /**
  * Validates a raw settings config object.
- * @param {unknown} raw
- * @returns {{ valid: true, config: import('../types/settingsConfig').SettingsConfig } | { valid: false, error: string }}
  */
 export const validateSettingsConfig = function validateSettingsConfig(
     raw: SettingsConfig,
