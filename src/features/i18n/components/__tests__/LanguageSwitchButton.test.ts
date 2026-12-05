@@ -18,6 +18,7 @@ import LanguageSwitchButton from '../LanguageSwitchButton.vue';
 import { LANGUAGE_PATH } from '@/config/featureSettings';
 import { useSettings } from '@/features/settings/composables/useSettings';
 import { mountComponent } from '@/test-utils/mountComponent';
+import type { DOMWrapper } from '@vue/test-utils';
 import { describe, expect, test } from 'vitest';
 
 const getWrapper = function getWrapper() {
@@ -54,24 +55,20 @@ describe('LanguageSwitchButton', () => {
 
         const options = wrapper.findAll('.language-dropdown li');
 
-        const enOption = options.find((opt) => opt.text().includes('en'));
-        if (enOption) {
-            // enOption is always truthy; the if block is there so that
-            // TypeScript can recognize this
-            await enOption.trigger('click');
-            expect(getSetting(LANGUAGE_PATH)).toBe('en');
-            expect(wrapper.find('.language-dropdown').exists()).toBe(false);
-        }
+        const enOption = options.find((opt) =>
+            opt.text().includes('en'),
+        ) as DOMWrapper<HTMLElement>;
+        await enOption.trigger('click');
+        expect(getSetting(LANGUAGE_PATH)).toBe('en');
+        expect(wrapper.find('.language-dropdown').exists()).toBe(false);
 
-        const deOption = options.find((opt) => opt.text().includes('de'));
-        if (deOption) {
-            // deOption is always truthy; the if block is there so that
-            // TypeScript can recognize this
-            expect(deOption).toBeDefined();
-            await deOption.trigger('click');
-            expect(getSetting(LANGUAGE_PATH)).toBe('de');
-            expect(wrapper.find('.language-dropdown').exists()).toBe(false);
-        }
+        const deOption = options.find((opt) =>
+            opt.text().includes('de'),
+        ) as DOMWrapper<HTMLElement>;
+        expect(deOption).toBeDefined();
+        await deOption.trigger('click');
+        expect(getSetting(LANGUAGE_PATH)).toBe('de');
+        expect(wrapper.find('.language-dropdown').exists()).toBe(false);
     });
 
     test('closes the dropdown when clicking outside the component', async () => {
